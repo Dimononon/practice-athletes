@@ -1,0 +1,108 @@
+.person-card{
+  display: flex;
+  flex-direction: column;
+  gap: $person-card-gap;
+  width: $card-width;
+  position: relative;
+  transition-duration: $transition-duration;
+
+  &:hover{
+    transform: scale(120%);
+    z-index: 10;
+    
+    &::before{
+      transition-duration:0s;
+      content: '';
+      position: absolute;
+      background-color: $bg-card-color;
+      border-radius: 10px;
+      top: $padding-on-hover;
+      bottom: $padding-on-hover + (-26px);
+      left: $padding-on-hover;
+      right: $padding-on-hover;
+      z-index: -1;
+    }
+
+    .person-card__extra{
+      display: block;
+    }
+
+    .person-card__img{
+      border-radius: 60px;
+    }
+  }
+
+  &__photo {
+    position: relative;
+  }
+   
+  &__img {
+    width: $card-width;
+    border-radius: 50%;
+    transition-duration: $transition-duration;
+  }
+
+  &__rank {
+    position: absolute;
+    display: block;
+    width: $rank-icon-size;
+    height: $rank-icon-size;
+    z-index: 1;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background-color: $bg-rank-color;
+    color: $rank-text-color;
+
+    font-weight: 700;
+    font-size: 16px;
+    line-height: $rank-icon-size;
+    letter-spacing: 0%;
+    text-align: center;
+
+  }
+
+  &__details{
+    display: flex;
+    flex-direction: column;
+    gap:$person-card-gap;
+  }
+
+  &__name{
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+    color: $name-text-color;
+  }
+
+  &__extra{
+    display: none;
+    position: absolute;
+    font-weight: 400; 
+    font-size: 18px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+    bottom: (-$person-card-gap)+(-18px);
+    color: $extra-text-color;
+    width: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  &__sport::after{
+    content: ', ';
+  }
+
+  &__pay::before{
+    content: '$';
+  }
+
+  &__pay::after{
+    content: 'M';
+  }
+
+}

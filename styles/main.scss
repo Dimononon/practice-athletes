@@ -1,0 +1,13 @@
+@import './utils/variables';
+@import './blocks/catalog';
+@import './blocks/person-card';
+
+
+body{
+  font-family: Arial, sans-serif;
+}
+
+.container{
+  margin: 0 auto;
+  padding-top: 30px;
+}
